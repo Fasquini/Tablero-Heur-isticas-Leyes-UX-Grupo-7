@@ -24,12 +24,14 @@
     <div class="header-actions">
       <button type="button" id="toggle-edit-mode" class="btn btn--toggle" aria-pressed="false">Modo edición: desactivado</button>
       <div class="header-toolset">
-        <button type="button" id="btn-export" class="btn">Exportar datos (JSON)</button>
+        <button type="button" id="btn-save-local" class="btn btn--primary">Guardar cambios</button>
+        <button type="button" id="btn-export" class="btn">Exportar JSON</button>
         <label class="btn btn--file">
           Importar JSON
           <input type="file" accept="application/json" id="btn-import-file" class="visually-hidden">
         </label>
         <button type="button" id="btn-reset" class="btn btn--danger">Restablecer</button>
+        <span class="save-status" id="save-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -38,48 +40,42 @@
 <main id="contenido">
   <div class="hero">
     <p class="eyebrow">Trabajo práctico — Leyes UX &amp; Heurísticas de Nielsen</p>
-    <h1 class="page-title">Dos tableros, un mismo criterio: que se entienda al primer vistazo</h1>
+    <h1 class="page-title">Dos tableros para auditar el producto</h1>
     <p class="page-intro">
-      Este sitio documenta la auditoría de nuestro producto contra las 14 leyes UX
-      de la ficha de referencia y las 10 heurísticas de Nielsen. Cada hallazgo se
-      registra con su captura y su explicación, y todo se puede editar sin tocar código.
+      Elegí un tablero y empezá a documentar. Activá "Modo edición" cuando quieran
+      completar una tarjeta — no hace falta tocar código.
     </p>
-  </div>
-
-  <div class="instructions-banner">
-    <strong>Cómo se completa esto:</strong> activá "Modo edición" arriba a la derecha.
-    Vas a poder tocar el estado o la severidad de cada ítem, escribir la explicación
-    y subir la captura correspondiente directamente desde el navegador — nada de esto
-    toca el código. Cuando terminen, usen "Exportar datos" y reemplacen el contenido
-    de <code>assets/data.js</code> con lo exportado antes de subir el commit final
-    (los detalles exactos están en el <code>README.md</code> del proyecto).
-  </div>
-
-  <div class="overview-grid" aria-label="Resumen de avance">
-    <div class="stat">
-      <span class="stat__label">Tablero 1</span>
-      <span class="progress-badge" id="progress-leyes">— / 14 leyes documentadas</span>
-    </div>
-    <div class="stat">
-      <span class="stat__label">Tablero 2</span>
-      <span class="progress-badge" id="progress-heuristicas">— / 10 heurísticas evaluadas</span>
-    </div>
   </div>
 
   <div class="board-links">
     <a class="board-link" href="leyes-ux.html">
       <span class="board-link__num">Tablero 01</span>
       <h2>Leyes UX</h2>
-      <p>14 leyes de percepción, decisión, memoria, consistencia y priorización, agrupadas por categoría. Piso sugerido: al menos 8 documentadas.</p>
-      <span class="board-link__cta">Ir al tablero de leyes UX →</span>
+      <p>14 leyes agrupadas por categoría. Piso sugerido: al menos 8 documentadas.</p>
+      <span class="board-link__progress">
+        <span class="progress-badge" id="progress-leyes">— / 14 documentadas</span>
+      </span>
+      <span class="board-link__cta">Abrir tablero →</span>
     </a>
     <a class="board-link" href="heuristicas-nielsen.html">
       <span class="board-link__num">Tablero 02</span>
       <h2>Heurísticas de Nielsen</h2>
-      <p>Las 10 heurísticas completas, cada una con severidad en la escala oficial de 0 (no es un problema) a 4 (catástrofe de usabilidad).</p>
-      <span class="board-link__cta">Ir al tablero de heurísticas →</span>
+      <p>Las 10 heurísticas completas, con severidad de 0 (no es un problema) a 4 (catástrofe).</p>
+      <span class="board-link__progress">
+        <span class="progress-badge" id="progress-heuristicas">— / 10 evaluadas</span>
+      </span>
+      <span class="board-link__cta">Abrir tablero →</span>
     </a>
   </div>
+
+  <details class="howto">
+    <summary>¿Cómo se completa esto?</summary>
+    <ol>
+      <li>Activá <strong>Modo edición</strong>, arriba a la derecha.</li>
+      <li>En cada tarjeta: elegí el estado o la severidad, escribí la explicación y subí la captura (archivo o URL).</li>
+      <li>Guardá con el botón <strong>"Guardar cambios"</strong> del header: en Chrome/Edge escribe directo sobre <code>assets/data.js</code> del repo clonado (una sola vez, elegís el archivo). En otros navegadores, usá "Exportar JSON" y pegalo a mano — el paso a paso está en el <code>README.md</code>.</li>
+    </ol>
+  </details>
 </main>
 
 <footer class="site-footer">
@@ -89,6 +85,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/store.js"></script>
+<script src="assets/localfile.js"></script>
 <script src="assets/app.js"></script>
 <script>
   window.UXBoard.initHeader();

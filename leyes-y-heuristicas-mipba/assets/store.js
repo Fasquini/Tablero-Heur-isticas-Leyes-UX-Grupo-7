@@ -8,9 +8,37 @@
 
   var STORAGE_KEY = "tableros-ux:data:v1";
   var EDIT_MODE_KEY = "tableros-ux:edit-mode:v1";
+  var DEFAULT_SIG_KEY = "tableros-ux:default-sig:v1";
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
+  }
+
+  // Hash chico y determinístico del contenido de DEFAULT_DATA, para poder
+  // detectar cuándo assets/data.js cambió desde la última vez que este
+  // navegador guardó algo (ver Store.defaultChanged más abajo).
+  function hashString(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) {
+      h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+    }
+    return String(h);
+  }
+
+  function currentDefaultSignature() {
+    try {
+      return hashString(JSON.stringify(window.DEFAULT_DATA));
+    } catch (err) {
+      return "0";
+    }
+  }
+
+  function rememberDefaultSignature() {
+    try {
+      window.localStorage.setItem(DEFAULT_SIG_KEY, currentDefaultSignature());
+    } catch (err) {
+      /* noop */
+    }
   }
 
   function readRaw() {
@@ -52,7 +80,27 @@
       if (isValidStore(existing)) return existing;
       var initial = clone(window.DEFAULT_DATA);
       writeRaw(initial);
+      rememberDefaultSignature();
       return initial;
+    },
+
+    /**
+     * true si assets/data.js cambió desde la última vez que este navegador
+     * guardó algo (incluye el caso de datos guardados antes de que esta
+     * función existiera, tratado como "podría estar desactualizado" para
+     * no dar por sentado que está todo al día).
+     */
+    defaultChanged: function () {
+      var existing = readRaw();
+      if (!isValidStore(existing)) return false; // nada local todavía: se carga fresco
+      var storedSig = null;
+      try {
+        storedSig = window.localStorage.getItem(DEFAULT_SIG_KEY);
+      } catch (err) {
+        return false;
+      }
+      if (storedSig === null) return true;
+      return storedSig !== currentDefaultSignature();
     },
 
     save: function (store) {
@@ -160,6 +208,7 @@
 
     resetToDefault: function () {
       writeRaw(clone(window.DEFAULT_DATA));
+      rememberDefaultSignature();
     }
   };
 

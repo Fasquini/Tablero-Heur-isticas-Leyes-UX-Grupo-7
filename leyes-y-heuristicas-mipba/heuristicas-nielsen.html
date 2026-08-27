@@ -24,12 +24,14 @@
     <div class="header-actions">
       <button type="button" id="toggle-edit-mode" class="btn btn--toggle" aria-pressed="false">Modo edición: desactivado</button>
       <div class="header-toolset">
-        <button type="button" id="btn-export" class="btn">Exportar datos (JSON)</button>
+        <button type="button" id="btn-save-local" class="btn btn--primary">Guardar cambios</button>
+        <button type="button" id="btn-export" class="btn">Exportar JSON</button>
         <label class="btn btn--file">
           Importar JSON
           <input type="file" accept="application/json" id="btn-import-file" class="visually-hidden">
         </label>
         <button type="button" id="btn-reset" class="btn btn--danger">Restablecer</button>
+        <span class="save-status" id="save-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -63,6 +65,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/store.js"></script>
+<script src="assets/localfile.js"></script>
 <script src="assets/app.js"></script>
 <script>
   (function () {

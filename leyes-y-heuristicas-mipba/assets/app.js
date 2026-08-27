@@ -122,20 +122,139 @@
       });
     }
 
+    initLocalFileSave();
+    checkDefaultChanged();
     refreshProgressBadges();
   }
 
+  // ---------------------------------------------------------------------
+  // Aviso: "el contenido base de assets/data.js cambió desde la última vez
+  // que este navegador guardó algo acá". Sin esto, alguien puede seguir
+  // viendo para siempre una copia vieja en su localStorage sin enterarse
+  // de que hay contenido nuevo (por diseño, lo local nunca se pisa solo).
+  // No depende del modo edición: tiene que verse aunque solo estén mirando.
+  // ---------------------------------------------------------------------
+  function checkDefaultChanged() {
+    if (!window.Store.defaultChanged()) return;
+
+    var main = document.getElementById("contenido");
+    if (!main) return;
+
+    var banner = document.createElement("div");
+    banner.className = "update-banner";
+    banner.setAttribute("role", "status");
+    banner.innerHTML =
+      '<p class="update-banner__text">El contenido base de <code>assets/data.js</code> cambió desde la ' +
+      "última vez que se guardó algo en este navegador. Lo que ves puede estar desactualizado.</p>" +
+      '<div class="update-banner__actions">' +
+        '<button type="button" class="btn" data-role="banner-export">Exportar mi progreso primero</button>' +
+        '<button type="button" class="btn btn--primary" data-role="banner-reload">Cargar contenido nuevo</button>' +
+        '<button type="button" class="btn btn--ghost" data-role="banner-dismiss" aria-label="Cerrar aviso">Cerrar</button>' +
+      "</div>";
+
+    banner.addEventListener("click", function (e) {
+      if (e.target.matches('[data-role="banner-export"]')) {
+        window.Store.exportJSON();
+        return;
+      }
+      if (e.target.matches('[data-role="banner-reload"]')) {
+        var ok = window.confirm(
+          "Esto reemplaza lo que tenés guardado en este navegador por el contenido nuevo de assets/data.js. ¿Seguir?"
+        );
+        if (!ok) return;
+        window.Store.resetToDefault();
+        window.location.reload();
+        return;
+      }
+      if (e.target.matches('[data-role="banner-dismiss"]')) {
+        banner.remove();
+      }
+    });
+
+    main.insertBefore(banner, main.firstChild);
+  }
+
+  // ---------------------------------------------------------------------
+  // Guardado directo a assets/data.js (Chrome/Edge) con un solo botón
+  // ---------------------------------------------------------------------
+  function initLocalFileSave() {
+    var saveBtn = document.getElementById("btn-save-local");
+    var statusEl = document.getElementById("save-status");
+    if (!saveBtn) return;
+
+    var supported = window.LocalFile && window.LocalFile.isSupported();
+    if (!supported) {
+      // Firefox / Safari: no existe la File System Access API. Se oculta el
+      // botón y queda Exportar/Importar JSON como único camino (visible igual).
+      saveBtn.style.display = "none";
+      if (statusEl) {
+        statusEl.textContent = "Este navegador no permite guardar directo: usá exportar/importar.";
+      }
+      return;
+    }
+
+    function renderConnected(name) {
+      if (!statusEl) return;
+      statusEl.innerHTML =
+        "Conectado a <strong>" + escapeHtml(name) + "</strong> · " +
+        '<button type="button" id="btn-forget-file" class="link-btn">cambiar archivo</button>';
+    }
+
+    function renderSaved(name) {
+      if (!statusEl) return;
+      statusEl.innerHTML =
+        "Guardado ✓ en <strong>" + escapeHtml(name) + "</strong> — falta el commit/push · " +
+        '<button type="button" id="btn-forget-file" class="link-btn">cambiar archivo</button>';
+    }
+
+    window.LocalFile.getRememberedHandle().then(function (handle) {
+      if (handle) renderConnected(handle.name);
+    });
+
+    saveBtn.addEventListener("click", function () {
+      saveBtn.disabled = true;
+      var original = saveBtn.textContent;
+      saveBtn.textContent = "Guardando…";
+      window.LocalFile.saveToFile(window.Store.load())
+        .then(function (name) {
+          renderSaved(name);
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return; // se canceló el selector de archivo
+          window.alert("No se pudo guardar el archivo: " + (err && err.message ? err.message : err));
+        })
+        .then(function () {
+          saveBtn.disabled = false;
+          saveBtn.textContent = original;
+        });
+    });
+
+    if (statusEl) {
+      statusEl.addEventListener("click", function (e) {
+        if (!e.target.matches("#btn-forget-file")) return;
+        window.LocalFile.forgetFile().then(function () {
+          statusEl.textContent = "Sin archivo conectado.";
+        });
+      });
+    }
+  }
+
   function refreshProgressBadges() {
+    // Dentro de una tarjeta de navegación el nombre del tablero ya está en el
+    // título de al lado, así que el texto se acorta ahí (self-similar, pero
+    // sin repetir la misma palabra dos veces en el mismo bloque visual).
     var pLeyes = document.getElementById("progress-leyes");
     if (pLeyes) {
       var pl = window.Store.progresoLeyes();
-      pLeyes.textContent = pl.hechas + " / " + pl.total + " leyes documentadas";
+      var short = !!pLeyes.closest(".board-link__progress");
+      pLeyes.textContent = pl.hechas + " / " + pl.total + (short ? " documentadas" : " leyes documentadas");
       pLeyes.style.setProperty("--pct", (pl.hechas / pl.total) * 100 + "%");
     }
     var pHeur = document.getElementById("progress-heuristicas");
     if (pHeur) {
       var ph = window.Store.progresoHeuristicas();
-      pHeur.textContent = ph.hechas + " / " + ph.total + " heurísticas evaluadas";
+      var shortH = !!pHeur.closest(".board-link__progress");
+      pHeur.textContent = ph.hechas + " / " + ph.total + (shortH ? " evaluadas" : " heurísticas evaluadas");
       pHeur.style.setProperty("--pct", (ph.hechas / ph.total) * 100 + "%");
     }
   }
