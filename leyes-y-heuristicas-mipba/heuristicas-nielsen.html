@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de Heurísticas de Nielsen — Auditoría UX</title>
+<meta name="description" content="Evaluación de las 10 heurísticas de Nielsen con severidad, captura y explicación por cada hallazgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-edit-mode="false">
+<a class="skip-link" href="#contenido">Saltear al contenido</a>
+
+<header class="site-header">
+  <div class="site-header__row">
+    <a class="brand" href="index.html">Auditoría <em>UX</em></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="leyes-ux.html">Leyes UX</a>
+      <a href="heuristicas-nielsen.html" aria-current="page">Heurísticas Nielsen</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="toggle-edit-mode" class="btn btn--toggle" aria-pressed="false">Modo edición: desactivado</button>
+      <div class="header-toolset">
+        <button type="button" id="btn-export" class="btn">Exportar datos (JSON)</button>
+        <label class="btn btn--file">
+          Importar JSON
+          <input type="file" accept="application/json" id="btn-import-file" class="visually-hidden">
+        </label>
+        <button type="button" id="btn-reset" class="btn btn--danger">Restablecer</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <p class="eyebrow">Tablero 02</p>
+  <h1 class="page-title">Heurísticas de Nielsen</h1>
+  <p class="page-intro">
+    A diferencia de las leyes UX, acá se evalúan las 10 heurísticas completas: es el
+    estándar de una evaluación heurística real. Cada una lleva su severidad en la
+    escala oficial de Nielsen, de 0 (no es un problema) a 4 (catástrofe de usabilidad).
+  </p>
+
+  <div class="overview-grid" aria-label="Avance de este tablero" style="margin: 24px 0 32px;">
+    <div class="stat">
+      <span class="stat__label">Cobertura</span>
+      <span class="progress-badge" id="progress-heuristicas">— / 10 heurísticas evaluadas</span>
+    </div>
+  </div>
+
+  <div class="severity-summary" id="severity-summary" aria-label="Distribución de severidades encontradas"></div>
+
+  <div id="board-container" class="card-grid" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer">
+  Contenido estático, sin backend: las ediciones se guardan en este navegador y se
+  fijan en el sitio exportando el JSON hacia <code>assets/data.js</code>.
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  (function () {
+    var store = window.Store.load();
+    var heuristicas = store.heuristicas;
+
+    var container = document.getElementById("board-container");
+    heuristicas.forEach(function (h) {
+      container.appendChild(window.UXBoard.createHeuristicaCard(h));
+    });
+
+    function renderSeveritySummary() {
+      var current = window.Store.load().heuristicas;
+      var buckets = [
+        { key: "sin", label: "Sin evaluar", count: 0 },
+        { key: 0, label: "Severidad 0", count: 0 },
+        { key: 1, label: "Severidad 1", count: 0 },
+        { key: 2, label: "Severidad 2", count: 0 },
+        { key: 3, label: "Severidad 3", count: 0 },
+        { key: 4, label: "Severidad 4", count: 0 }
+      ];
+      current.forEach(function (h) {
+        var bucket = h.severidad === null || h.severidad === undefined
+          ? buckets[0]
+          : buckets[h.severidad + 1];
+        if (bucket) bucket.count += 1;
+      });
+
+      var summary = document.getElementById("severity-summary");
+      summary.innerHTML = buckets
+        .map(function (b) {
+          return (
+            '<div class="severity-summary__item">' +
+              '<span class="severity-summary__count">' + b.count + "</span>" +
+              '<span class="severity-summary__label">' + b.label + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    renderSeveritySummary();
+
+    // Cada cambio de severidad recalcula el resumen (además del badge propio de la tarjeta).
+    container.addEventListener("click", function (e) {
+      if (e.target.closest(".segmented__option")) {
+        setTimeout(renderSeveritySummary, 0);
+      }
+    });
+
+    window.UXBoard.initHeader();
+  })();
+</script>
+</body>
+</html>

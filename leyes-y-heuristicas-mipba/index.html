@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría UX — Leyes y heurísticas</title>
+<meta name="description" content="Tableros de evaluación de Leyes UX y Heurísticas de Nielsen, editables desde la propia página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-edit-mode="false">
+<a class="skip-link" href="#contenido">Saltear al contenido</a>
+
+<header class="site-header">
+  <div class="site-header__row">
+    <a class="brand" href="index.html">Auditoría <em>UX</em></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="leyes-ux.html">Leyes UX</a>
+      <a href="heuristicas-nielsen.html">Heurísticas Nielsen</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="toggle-edit-mode" class="btn btn--toggle" aria-pressed="false">Modo edición: desactivado</button>
+      <div class="header-toolset">
+        <button type="button" id="btn-export" class="btn">Exportar datos (JSON)</button>
+        <label class="btn btn--file">
+          Importar JSON
+          <input type="file" accept="application/json" id="btn-import-file" class="visually-hidden">
+        </label>
+        <button type="button" id="btn-reset" class="btn btn--danger">Restablecer</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="hero">
+    <p class="eyebrow">Trabajo práctico — Leyes UX &amp; Heurísticas de Nielsen</p>
+    <h1 class="page-title">Dos tableros, un mismo criterio: que se entienda al primer vistazo</h1>
+    <p class="page-intro">
+      Este sitio documenta la auditoría de nuestro producto contra las 14 leyes UX
+      de la ficha de referencia y las 10 heurísticas de Nielsen. Cada hallazgo se
+      registra con su captura y su explicación, y todo se puede editar sin tocar código.
+    </p>
+  </div>
+
+  <div class="instructions-banner">
+    <strong>Cómo se completa esto:</strong> activá "Modo edición" arriba a la derecha.
+    Vas a poder tocar el estado o la severidad de cada ítem, escribir la explicación
+    y subir la captura correspondiente directamente desde el navegador — nada de esto
+    toca el código. Cuando terminen, usen "Exportar datos" y reemplacen el contenido
+    de <code>assets/data.js</code> con lo exportado antes de subir el commit final
+    (los detalles exactos están en el <code>README.md</code> del proyecto).
+  </div>
+
+  <div class="overview-grid" aria-label="Resumen de avance">
+    <div class="stat">
+      <span class="stat__label">Tablero 1</span>
+      <span class="progress-badge" id="progress-leyes">— / 14 leyes documentadas</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Tablero 2</span>
+      <span class="progress-badge" id="progress-heuristicas">— / 10 heurísticas evaluadas</span>
+    </div>
+  </div>
+
+  <div class="board-links">
+    <a class="board-link" href="leyes-ux.html">
+      <span class="board-link__num">Tablero 01</span>
+      <h2>Leyes UX</h2>
+      <p>14 leyes de percepción, decisión, memoria, consistencia y priorización, agrupadas por categoría. Piso sugerido: al menos 8 documentadas.</p>
+      <span class="board-link__cta">Ir al tablero de leyes UX →</span>
+    </a>
+    <a class="board-link" href="heuristicas-nielsen.html">
+      <span class="board-link__num">Tablero 02</span>
+      <h2>Heurísticas de Nielsen</h2>
+      <p>Las 10 heurísticas completas, cada una con severidad en la escala oficial de 0 (no es un problema) a 4 (catástrofe de usabilidad).</p>
+      <span class="board-link__cta">Ir al tablero de heurísticas →</span>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  Contenido estático, sin backend: las ediciones se guardan en este navegador y se
+  fijan en el sitio exportando el JSON hacia <code>assets/data.js</code>.
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  window.UXBoard.initHeader();
+</script>
+</body>
+</html>
