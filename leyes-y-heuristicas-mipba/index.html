@@ -1,94 +1,90 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Auditoría UX — Leyes y heurísticas</title>
-<meta name="description" content="Tableros de evaluación de Leyes UX y Heurísticas de Nielsen, editables desde la propia página.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<meta name="description" content="Auditoría de Leyes UX y heurísticas de Nielsen sobre el producto, documentada y editable desde el navegador." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%236672e5%27/%3E%3Cpath d=%27M9 17l5 5 9-11%27 stroke=%27%230a0a0b%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body data-edit-mode="false">
-<a class="skip-link" href="#contenido">Saltear al contenido</a>
+<body>
 
-<header class="site-header">
-  <div class="site-header__row">
-    <a class="brand" href="index.html">Auditoría <em>UX</em></a>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="leyes-ux.html">Leyes UX</a>
-      <a href="heuristicas-nielsen.html">Heurísticas Nielsen</a>
-    </nav>
-    <div class="header-actions">
-      <button type="button" id="toggle-edit-mode" class="btn btn--toggle" aria-pressed="false">Modo edición: desactivado</button>
-      <div class="header-toolset">
-        <button type="button" id="btn-save-local" class="btn btn--primary">Guardar cambios</button>
-        <button type="button" id="btn-export" class="btn">Exportar JSON</button>
-        <label class="btn btn--file">
-          Importar JSON
-          <input type="file" accept="application/json" id="btn-import-file" class="visually-hidden">
-        </label>
-        <button type="button" id="btn-reset" class="btn btn--danger">Restablecer</button>
-        <span class="save-status" id="save-status" aria-live="polite"></span>
-      </div>
-    </div>
-  </div>
-</header>
+<header id="site-header"></header>
+<div id="conflict-banner" hidden></div>
 
-<main id="contenido">
-  <div class="hero">
-    <p class="eyebrow">Trabajo práctico — Leyes UX &amp; Heurísticas de Nielsen</p>
-    <h1 class="page-title">Dos tableros para auditar el producto</h1>
-    <p class="page-intro">
-      Elegí un tablero y empezá a documentar. Activá "Modo edición" cuando quieran
-      completar una tarjeta — no hace falta tocar código.
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Trabajo práctico — Leyes UX &amp; heurísticas de Nielsen</p>
+    <h1>Dos tableros para auditar el producto</h1>
+    <p>
+      Este sitio junta el relevamiento de las 14 leyes UX y las 10 heurísticas de
+      Nielsen sobre nuestro producto. Elegí un tablero para leer los hallazgos o,
+      si estás documentando el análisis, activá &quot;Modo edición&quot; arriba a la derecha
+      y completá cada tarjeta ahí mismo.
     </p>
-  </div>
+  </section>
 
-  <div class="board-links">
-    <a class="board-link" href="leyes-ux.html">
-      <span class="board-link__num">Tablero 01</span>
+  <section class="board-grid" aria-label="Tableros disponibles">
+    <a class="board-card" href="leyes-ux.html">
+      <p class="eyebrow">Tablero 01</p>
       <h2>Leyes UX</h2>
-      <p>14 leyes agrupadas por categoría. Piso sugerido: al menos 8 documentadas.</p>
-      <span class="board-link__progress">
-        <span class="progress-badge" id="progress-leyes">— / 14 documentadas</span>
-      </span>
-      <span class="board-link__cta">Abrir tablero →</span>
+      <p>Las 14 leyes de la ficha de referencia, agrupadas por categoría.</p>
+      <div class="mini-progress" id="mini-progress-leyes">
+        <div class="mini-progress__meta"><span id="mp-leyes-text">0 / 14 documentadas</span></div>
+        <div class="mini-progress__track"><div class="mini-progress__fill" id="mp-leyes-fill" style="width:0%"></div></div>
+      </div>
+      <p class="board-card__cta">Abrir tablero →</p>
     </a>
-    <a class="board-link" href="heuristicas-nielsen.html">
-      <span class="board-link__num">Tablero 02</span>
+    <a class="board-card" href="heuristicas-nielsen.html">
+      <p class="eyebrow">Tablero 02</p>
       <h2>Heurísticas de Nielsen</h2>
-      <p>Las 10 heurísticas completas, con severidad de 0 (no es un problema) a 4 (catástrofe).</p>
-      <span class="board-link__progress">
-        <span class="progress-badge" id="progress-heuristicas">— / 10 evaluadas</span>
-      </span>
-      <span class="board-link__cta">Abrir tablero →</span>
+      <p>Las 10 heurísticas completas, con severidad de 0 a 4.</p>
+      <div class="mini-progress" id="mini-progress-heuristicas">
+        <div class="mini-progress__meta"><span id="mp-heuristicas-text">0 / 10 evaluadas</span></div>
+        <div class="mini-progress__track"><div class="mini-progress__fill" id="mp-heuristicas-fill" style="width:0%"></div></div>
+      </div>
+      <p class="board-card__cta">Abrir tablero →</p>
     </a>
-  </div>
+  </section>
 
   <details class="howto">
-    <summary>¿Cómo se completa esto?</summary>
+    <summary>¿Cómo se completa este análisis?<span class="chev" aria-hidden="true" id="howto-chev"></span></summary>
     <ol>
-      <li>Activá <strong>Modo edición</strong>, arriba a la derecha.</li>
-      <li>En cada tarjeta: elegí el estado o la severidad, escribí la explicación y subí la captura (archivo o URL).</li>
-      <li>Guardá con el botón <strong>"Guardar cambios"</strong> del header: en Chrome/Edge escribe directo sobre <code>assets/data.js</code> del repo clonado (una sola vez, elegís el archivo). En otros navegadores, usá "Exportar JSON" y pegalo a mano — el paso a paso está en el <code>README.md</code>.</li>
+      <li>Activá <strong>Modo edición</strong>, arriba a la derecha del header.</li>
+      <li>En cada tarjeta: elegí el estado (o la severidad), escribí la explicación y cargá la captura — un archivo o una URL. Todo se guarda solo mientras lo cargás.</li>
+      <li>Cuando el análisis esté completo, usá <strong>Hacer definitivo</strong> (aparece con el modo edición activo) para que quede fijo en el sitio que va a ver la cátedra.</li>
     </ol>
   </details>
 </main>
 
-<footer class="site-footer">
-  Contenido estático, sin backend: las ediciones se guardan en este navegador y se
-  fijan en el sitio exportando el JSON hacia <code>assets/data.js</code>.
+<div id="action-bar" hidden></div>
+
+<footer class="site-footer wrap">
+  <p>Auditoría UX — leyes y heurísticas de Nielsen. Contenido cargado y guardado desde el navegador, sin backend.</p>
 </footer>
 
 <script src="assets/data.js"></script>
 <script src="assets/store.js"></script>
-<script src="assets/localfile.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/dotted-surface.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/ui.js"></script>
 <script>
-  window.UXBoard.initHeader();
+  UI.mountHeader("home");
+  UI.mountConflictBanner();
+  UI.mountActionBar();
+  document.getElementById("howto-chev").innerHTML = ICONS.chevron;
+
+  function renderProgress() {
+    var cl = Store.coverageLeyes();
+    var ch = Store.coverageHeuristicas();
+    document.getElementById("mp-leyes-text").textContent = cl.documentadas + " / " + cl.total + " documentadas";
+    document.getElementById("mp-leyes-fill").style.width = (cl.documentadas / cl.total * 100) + "%";
+    document.getElementById("mp-heuristicas-text").textContent = ch.evaluadas + " / " + ch.total + " evaluadas";
+    document.getElementById("mp-heuristicas-fill").style.width = (ch.evaluadas / ch.total * 100) + "%";
+  }
+  renderProgress();
+  Store.on("change", renderProgress);
 </script>
 </body>
 </html>
