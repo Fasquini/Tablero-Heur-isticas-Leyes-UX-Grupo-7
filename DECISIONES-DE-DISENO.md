@@ -5,6 +5,13 @@ la sustenta. No es un anexo protocolar: es la justificación de por qué el siti
 está armado así y no de otra forma. El artefacto tiene que poder leerse como un
 ejemplo aplicado de las mismas leyes que audita.
 
+**Nota sobre el stack:** el proyecto está hecho en React + TypeScript +
+Vite. El contenido publicado vive en `public/data.json`, un archivo estático
+que la app baja al arrancar: así, publicar una versión nueva del análisis
+sigue siendo reemplazar un archivo, sin que el contenido quede horneado
+dentro del build. La lógica que decide qué se muestra está aislada en
+`src/lib/audit.ts`, sin React ni DOM, para poder probarla de forma directa.
+
 **Nota sobre el sistema visual:** la estética se rehízo para acercarse al
 lenguaje de Vercel/Linear — tema oscuro, tipografía geométrica (Inter) +
 monoespaciada (JetBrains Mono) para metadatos, bordes de 1px en vez de

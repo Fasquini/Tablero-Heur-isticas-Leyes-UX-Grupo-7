@@ -1,25 +1,6 @@
-/**
- * assets/data.js
- * ------------------------------------------------------------------
- * Contenido base del sitio: la referencia fija (nombres, categorías,
- * "qué dice" y "pregunta guía") + un puñado de filas de ejemplo para
- * mostrar la forma de los datos.
- *
- * OJO: este archivo NO es donde se carga el análisis real. Eso pasa
- * en vivo desde el sitio, con "Modo edición" activado. Lo que se
- * escribe ahí se guarda en el navegador y, cuando el equipo decide
- * que el análisis ya está listo, la acción "Hacer definitivo" (en la
- * barra que aparece con el modo edición activo) reescribe este mismo
- * archivo por ustedes — no hace falta copiar ni pegar nada acá.
- *
- * "version" y "updatedAt" se actualizan solos cada vez que alguien
- * usa "Hacer definitivo". Sirven para avisar si el sitio que alguien
- * tiene abierto quedó desactualizado respecto de lo último publicado.
- */
-window.SEED_DATA = {
+{
   "version": 1,
   "updatedAt": "2026-08-27T00:00:00.000Z",
-
   "leyesUX": [
     {
       "id": "jakob",
@@ -162,7 +143,6 @@ window.SEED_DATA = {
       "explicacion": ""
     }
   ],
-
   "heuristicas": [
     {
       "id": 1,
@@ -245,4 +225,4 @@ window.SEED_DATA = {
       "explicacion": ""
     }
   ]
-};
+}

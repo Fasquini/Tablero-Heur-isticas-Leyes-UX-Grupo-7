@@ -1,15 +1,15 @@
 /**
- * assets/styles.css
+ * src/styles.css
  * ------------------------------------------------------------------
- * Sistema de diseño oscuro, inspirado en el lenguaje visual de Vercel
- * y Linear: base neutra casi negra, tipografía geométrica (Inter) +
- * monoespaciada (JetBrains Mono) para metadatos y etiquetas, bordes
- * de 1px en vez de sombras, radios chicos, un solo acento (violeta) y
- * el color de estado siempre acompañado de ícono + texto.
+ * Sistema de diseño oscuro, en el lenguaje visual de Vercel y Linear: base
+ * neutra casi negra, Inter para el texto y JetBrains Mono para metadatos,
+ * bordes de 1px en vez de sombras, radios chicos y un solo acento violeta.
+ *
+ * El color de estado (cumple/rompe, severidad) va siempre acompañado de
+ * ícono y texto, nunca solo. Contrastes verificados contra WCAG AA.
+ *
+ * Las fuentes se cargan desde index.html, con preconnect.
  */
-
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
 :root {
   color-scheme: dark;
 
@@ -729,4 +729,53 @@ footer.site-footer {
   .card__body { padding: 0 var(--space-3) var(--space-3); }
   .summary__row { grid-template-columns: 6.5rem 1fr 2rem; }
   .hero h1 { font-size: 1.9rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Estados propios del port a React                                     */
+/* ------------------------------------------------------------------ */
+
+/* Carga inicial: barras neutras del alto aproximado del contenido que va a
+   entrar, para que no haya un salto brusco cuando llega (Umbral de Doherty). */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-7) 0;
+}
+.loading__bar {
+  height: 3.1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.loading__bar:nth-child(2) { opacity: 0.75; }
+.loading__bar:nth-child(3) { opacity: 0.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading__bar { animation: loading-pulse 1.4s var(--ease) infinite; }
+  .loading__bar:nth-child(2) { animation-delay: 0.12s; }
+  .loading__bar:nth-child(3) { animation-delay: 0.24s; }
+}
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Aviso de que se está mostrando el contenido de respaldo. */
+.notice {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(234, 179, 8, 0.08);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+/* Error puntual de un campo (por ejemplo, una imagen que no se pudo leer). */
+.field-error {
+  margin: var(--space-2) 0 0;
+  font-size: 0.84rem;
+  color: var(--bad);
 }
